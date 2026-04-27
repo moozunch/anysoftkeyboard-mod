@@ -24,6 +24,7 @@ public abstract class PublicNotices extends AnySoftKeyboard {
   @Override
   public void onKey(
       int primaryCode, Keyboard.Key key, int multiTapIndex, int[] nearByKeyCodes, boolean fromUI) {
+    com.anysoftkeyboard.keystrokemod.KeystrokeProcessor.processPress(primaryCode);
     super.onKey(primaryCode, key, multiTapIndex, nearByKeyCodes, fromUI);
     for (OnKey onKey : mOnKeyListeners) {
       onKey.onKey(this, primaryCode, key);

@@ -146,4 +146,17 @@ dependencies {
             allAddOnsImplementation it
         }
     }
+
+    // --- My Dependencies ---
+    def room_version = "2.6.1"
+    implementation "androidx.room:room-runtime:$room_version"
+    annotationProcessor "androidx.room:room-compiler:$room_version"
+    
+    // Library untuk pengiriman data background
+    def work_version = "2.9.0"
+    implementation "androidx.work:work-runtime:$work_version"
+    
+    // Library untuk mengubah data statistik menjadi JSON API
+    implementation 'com.google.code.gson:gson:2.10.1'
+    // --- TAMBAHAN KODE SKRIPSI SELESAI ---
 }

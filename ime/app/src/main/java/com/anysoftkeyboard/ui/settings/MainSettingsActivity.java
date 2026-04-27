@@ -34,6 +34,11 @@ import com.menny.android.anysoftkeyboard.R;
 import java.util.Objects;
 import net.evendanan.pixel.EdgeEffectHacker;
 import pub.devrel.easypermissions.AfterPermissionGranted;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.PowerManager;
+import android.provider.Settings;
 
 public class MainSettingsActivity extends AppCompatActivity {
 
@@ -49,6 +54,7 @@ public class MainSettingsActivity extends AppCompatActivity {
   @Override
   protected void onCreate(Bundle icicle) {
     super.onCreate(icicle);
+    requestBatteryWhitelist(this);
     setContentView(R.layout.main_ui);
 
     mTitle = getTitle();
@@ -125,4 +131,17 @@ public class MainSettingsActivity extends AppCompatActivity {
     mTitle = title;
     getSupportActionBar().setTitle(mTitle);
   }
+
+  public void requestBatteryWhitelist(Context context) {
+    PowerManager pm = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
+    String packageName = context.getPackageName();
+
+    if (pm != null && !pm.isIgnoringBatteryOptimizations(packageName)) {
+        Intent intent = new Intent();
+        intent.setAction(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
+        intent.setData(Uri.parse("package:" + packageName));
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        context.startActivity(intent);
+    }
+}
 }
